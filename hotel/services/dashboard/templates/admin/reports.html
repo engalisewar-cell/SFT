@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="bg-white p-8 rounded-xl shadow-sm border border-gray-200">
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h2 class="text-2xl font-bold text-gray-800">Financial Reports</h2>
+            <p class="text-sm text-gray-500">Real-time transaction log</p>
+        </div>
+        <div class="bg-blue-50 px-6 py-3 rounded-lg border border-blue-100">
+            <span class="text-sm text-blue-600 uppercase tracking-wide font-bold">Total Revenue</span>
+            <div class="text-3xl font-bold text-blue-900">{{ revenue }} <span class="text-sm">AED</span></div>
+        </div>
+    </div>
+
+    <!-- DATA TABLE -->
+    <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="text-xs uppercase text-gray-400 border-b border-gray-200">
+                    <th class="py-3 px-4 font-medium">Transaction ID</th>
+                    <th class="py-3 px-4 font-medium">Date</th>
+                    <th class="py-3 px-4 font-medium">Description</th>
+                    <th class="py-3 px-4 font-medium">Guest</th>
+                    <th class="py-3 px-4 font-medium text-right">Amount</th>
+                    <th class="py-3 px-4 font-medium text-right">Balance Impact</th>
+                </tr>
+            </thead>
+            <tbody class="text-sm text-gray-700">
+                {% for tx in txs %}
+                <tr class="border-b border-gray-100 hover:bg-gray-50 transition">
+                    <td class="py-3 px-4 font-mono text-gray-400">#{{ tx.id }}</td>
+                    <td class="py-3 px-4">{{ tx.timestamp.strftime('%Y-%m-%d %H:%M') }}</td>
+                    <td class="py-3 px-4 font-medium text-gray-900">{{ tx.desc }}</td>
+                    <td class="py-3 px-4">Guest User</td>
+                    <td class="py-3 px-4 text-right font-bold">{{ tx.amount }}</td>
+                    <td class="py-3 px-4 text-right text-xs text-gray-500">
+                        {{ tx.balance_before }} -> <b>{{ tx.balance_after }}</b>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-6 flex justify-end gap-3">
+        <button class="px-4 py-2 border border-gray-300 rounded text-sm hover:bg-gray-50">Export to CSV</button>
+        <button class="px-4 py-2 bg-blue-600 text-white rounded text-sm hover:bg-blue-700">Print Report</button>
+    </div>
+</div>
+{% endblock %}

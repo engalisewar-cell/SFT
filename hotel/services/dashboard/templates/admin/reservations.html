@@ -1,0 +1,44 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<div class="bg-gray-800 rounded p-6">
+    <h2 class="text-2xl text-white mb-6">🔑 Front Desk Operations</h2>
+    <table class="w-full text-left text-sm text-gray-400">
+        <thead class="bg-gray-700 text-gray-200 uppercase">
+            <tr>
+                <th class="p-3">Res ID</th>
+                <th class="p-3">Guest</th>
+                <th class="p-3">Room</th>
+                <th class="p-3">Status</th>
+                <th class="p-3">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for res in reservations %}
+            <tr class="border-b border-gray-700 hover:bg-gray-700/50">
+                <td class="p-3">{{ res.id }}</td>
+                <td class="p-3 font-bold text-white">{{ res.guest }} {% if res.vip %} <span class="text-xs bg-amber-600 text-white px-1 rounded">VIP</span> {% endif %}</td>
+                <td class="p-3">{{ res.room }}</td>
+                <td class="p-3">
+                    <span class="px-2 py-1 rounded text-xs 
+                        {% if res.status == 'CHECKED_IN' %} bg-green-900 text-green-300 
+                        {% elif res.status == 'PENDING' %} bg-yellow-900 text-yellow-300 
+                        {% else %} bg-gray-600 {% endif %}">
+                        {{ res.status }}
+                    </span>
+                </td>
+                <td class="p-3">
+                    {% if res.status == 'PENDING' %}
+                    <form action="/admin/activate_room" method="POST">
+                        <input type="hidden" name="room" value="{{ res.room }}">
+                        <button class="bg-green-600 hover:bg-green-500 text-white px-3 py-1 rounded text-xs">ACTIVATE ROOM</button>
+                    </form>
+                    {% else %}
+                    <button class="text-gray-500 cursor-not-allowed">Manage</button>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

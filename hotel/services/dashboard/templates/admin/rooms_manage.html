@@ -1,0 +1,68 @@
+{% extends "admin/base.html" %}
+{% block content %}
+<div class="grid grid-cols-3 gap-6">
+    
+    <!-- ADD ROOM FORM -->
+    <div class="col-span-1 bg-gray-800 p-6 rounded border border-gray-700 h-fit">
+        <h3 class="text-xl text-white mb-6 font-bold flex items-center gap-2">
+            <span class="text-green-500">+</span> Add New Room
+        </h3>
+        <form action="/admin/rooms/add" method="POST" class="space-y-4">
+            <div>
+                <label class="block text-gray-400 text-xs uppercase mb-1">Room Number</label>
+                <input type="text" name="number" required placeholder="e.g. 505" class="w-full bg-gray-900 border border-gray-600 rounded p-2 text-white focus:border-green-500 focus:outline-none">
+            </div>
+            <div>
+                <label class="block text-gray-400 text-xs uppercase mb-1">Room Type</label>
+                <select name="type" class="w-full bg-gray-900 border border-gray-600 rounded p-2 text-white">
+                    <option value="Standard Room">Standard Room</option>
+                    <option value="Deluxe Suite">Deluxe Suite</option>
+                    <option value="Royal Penthouse">Royal Penthouse</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-gray-400 text-xs uppercase mb-1">Base Price (AED)</label>
+                <input type="number" name="price" required placeholder="1200" class="w-full bg-gray-900 border border-gray-600 rounded p-2 text-white focus:border-green-500 focus:outline-none">
+            </div>
+            <button class="w-full bg-green-600 hover:bg-green-500 text-white font-bold py-3 rounded mt-4">CREATE ROOM</button>
+        </form>
+    </div>
+
+    <!-- ROOM LIST -->
+    <div class="col-span-2 bg-gray-800 p-6 rounded border border-gray-700">
+        <h3 class="text-xl text-white mb-6 font-bold">Existing Inventory</h3>
+        <table class="w-full text-left text-sm text-gray-400">
+            <thead class="bg-gray-700 text-gray-200 uppercase text-xs">
+                <tr>
+                    <th class="p-3">Number</th>
+                    <th class="p-3">Type</th>
+                    <th class="p-3">Price</th>
+                    <th class="p-3">Current Status</th>
+                    <th class="p-3 text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for room in rooms %}
+                <tr class="border-b border-gray-700 hover:bg-gray-700/50">
+                    <td class="p-3 font-bold text-white">{{ room.number }}</td>
+                    <td class="p-3">{{ room.type }}</td>
+                    <td class="p-3 font-mono text-green-400">{{ room.price }}</td>
+                    <td class="p-3">
+                        <span class="px-2 py-1 rounded text-xs 
+                        {% if room.status == 'VACANT' %} bg-green-900 text-green-300 
+                        {% elif room.status == 'OCCUPIED' %} bg-red-900 text-red-300 
+                        {% else %} bg-yellow-900 text-yellow-300 {% endif %}">
+                            {{ room.status }}
+                        </span>
+                    </td>
+                    <td class="p-3 text-right">
+                        <a href="/admin/rooms/delete/{{ room.id }}" class="text-red-500 hover:text-red-400 hover:underline">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+{% endblock %}

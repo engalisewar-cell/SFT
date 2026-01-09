@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Guest Experience</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Lato', sans-serif;
+        }
+
+        h1,
+        h2,
+        .luxury-font {
+            font-family: 'Cinzel', serif;
+        }
+    </style>
+</head>
+
+<body class="bg-black text-amber-50 h-screen flex overflow-hidden">
+
+    <!-- Sidebar Menu -->
+    <div class="w-24 bg-zinc-900 border-r border-zinc-800 flex flex-col items-center py-8 space-y-8">
+        <div class="text-3xl text-amber-500 mb-8">♔</div>
+        <button class="text-amber-500 opacity-100"><svg class="w-8 h-8" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
+                </path>
+            </svg></button>
+        <button class="text-zinc-600 hover:text-amber-500"><svg class="w-8 h-8" fill="none" stroke="currentColor"
+                viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                    d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4">
+                </path>
+            </svg></button>
+        <div class="flex-grow"></div>
+        <a href="/logout" class="text-zinc-600 hover:text-red-500 text-xs">EXIT</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="flex-1 p-12 bg-gradient-to-br from-zinc-900 via-black to-zinc-900 relative">
+        <!-- Background Image Overlay -->
+        <div
+            class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=2070&auto=format&fit=crop')] bg-cover opacity-20 pointer-events-none">
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto">
+            <header class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-zinc-400 text-sm tracking-[0.3em] uppercase mb-2">Welcome Back</h2>
+                    <h1 class="text-5xl text-amber-100">Mr. Bruce Wayne</h1>
+                </div>
+                <div class="text-right">
+                    <div class="text-3xl font-light">24°C</div>
+                    <div class="text-zinc-500 text-sm">Abu Dhabi, Sunny</div>
+                </div>
+            </header>
+
+            <!-- Alerts/Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            {% for category, message in messages %}
+            <div class="mb-8 p-4 bg-amber-900/40 border border-amber-800 text-amber-200 rounded backdrop-blur-sm">{{
+                message }}</div>
+            {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <!-- SCENES -->
+            <section class="mb-12">
+                <h3 class="text-zinc-500 uppercase tracking-widest text-xs mb-6">Ambiance Modes</h3>
+                <div class="grid grid-cols-3 gap-6">
+                    <form action="/guest/control" method="POST" class="contents">
+                        <input type="hidden" name="action" value="scene_morning">
+                        <button
+                            class="group relative h-40 rounded-2xl overflow-hidden border border-zinc-800 hover:border-amber-600 transition-all">
+                            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=800&q=80"
+                                class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent">
+                            </div>
+                            <span class="absolute bottom-6 left-6 text-xl tracking-wide">Morning Rise</span>
+                        </button>
+                    </form>
+
+                    <form action="/guest/control" method="POST" class="contents">
+                        <input type="hidden" name="action" value="scene_relax">
+                        <button
+                            class="group relative h-40 rounded-2xl overflow-hidden border border-zinc-800 hover:border-amber-600 transition-all">
+                            <img src="https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?w=800&q=80"
+                                class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-700">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent">
+                            </div>
+                            <span class="absolute bottom-6 left-6 text-xl tracking-wide">Relax Mode</span>
+                        </button>
+                    </form>
+
+                    <form action="/guest/control" method="POST" class="contents">
+                        <input type="hidden" name="action" value="butler">
+                        <button
+                            class="bg-zinc-800/50 h-40 rounded-2xl border border-zinc-700 hover:bg-amber-900/20 hover:border-amber-600 transition flex flex-col items-center justify-center gap-2 group">
+                            <span class="text-4xl group-hover:scale-110 transition">🛎️</span>
+                            <span class="text-sm tracking-widest uppercase text-amber-500">Call Butler</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- FINE CONTROLS -->
+            <section>
+                <h3 class="text-zinc-500 uppercase tracking-widest text-xs mb-6">Room Controls</h3>
+                <div class="grid grid-cols-2 gap-8">
+                    <!-- Lighting -->
+                    <div class="bg-zinc-900/80 p-6 rounded-2xl backdrop-blur-md border border-zinc-800">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-zinc-300">Master Lighting</span>
+                            <span class="text-amber-500 font-mono">{{ room.get('lights', '--') }}</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <form action="/guest/control" method="POST" class="flex-1">
+                                <input type="hidden" name="action" value="device">
+                                <input type="hidden" name="device" value="lights">
+                                <button name="value" value="ON_Warm"
+                                    class="w-full py-3 bg-zinc-800 hover:bg-amber-700/50 rounded-lg text-xs uppercase tracking-wide transition">Warm</button>
+                            </form>
+                            <form action="/guest/control" method="POST" class="flex-1">
+                                <input type="hidden" name="action" value="device">
+                                <input type="hidden" name="device" value="lights">
+                                <button name="value" value="OFF"
+                                    class="w-full py-3 bg-zinc-800 hover:bg-zinc-700 rounded-lg text-xs uppercase tracking-wide transition">Off</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Curtains -->
+                    <div class="bg-zinc-900/80 p-6 rounded-2xl backdrop-blur-md border border-zinc-800">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-zinc-300">Sheer Curtains</span>
+                            <span class="text-amber-500 font-mono">{{ room.get('curtains', '--') }}</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <form action="/guest/control" method="POST" class="flex-1">
+                                <input type="hidden" name="action" value="device">
+                                <input type="hidden" name="device" value="curtains">
+                                <button name="value" value="OPEN"
+                                    class="w-full py-3 bg-zinc-800 hover:bg-amber-700/50 rounded-lg text-xs uppercase tracking-wide transition">Open</button>
+                            </form>
+                            <form action="/guest/control" method="POST" class="flex-1">
+                                <input type="hidden" name="action" value="device">
+                                <input type="hidden" name="device" value="curtains">
+                                <button name="value" value="CLOSED"
+                                    class="w-full py-3 bg-zinc-800 hover:bg-zinc-700 rounded-lg text-xs uppercase tracking-wide transition">Close</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+</body>
+
+</html>

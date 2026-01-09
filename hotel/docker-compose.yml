@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  identity:
+    build: 
+      context: ./services/identity
+      dockerfile: ../../common/Dockerfile.python  # assuming shared dockerfile strategy or individual
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./services/identity:/app
+    environment:
+      - FLASK_APP=app.py
+      - FLASK_DEBUG=1
+      
+  room_control:
+    build:
+      context: ./services/room_control
+      dockerfile: ../../common/Dockerfile.python
+    ports:
+      - "5002:5002"
+    volumes:
+      - ./services/room_control:/app
+      
+  orchestrator:
+    build:
+      context: ./services/orchestrator
+      dockerfile: ../../common/Dockerfile.python
+    ports:
+      - "5003:5003"
+    volumes:
+      - ./services/orchestrator:/app
+    environment:
+      - ROOM_SERVICE_URL=http://room_control:5002
+
+  # Infrastructure
+  # mqtt:
+  #   image: eclipse-mosquitto
+  #   ports:
+  #     - "1883:1883"
+      
+  # redis:
+  #   image: redis:alpine
+  #   ports:
+  #     - "6379:6379"

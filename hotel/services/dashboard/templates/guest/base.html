@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Royal Guest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body class="bg-black text-amber-50 min-h-screen flex flex-col">
+    <nav class="p-6 flex justify-between items-center border-b border-zinc-800">
+        <div class="text-2xl font-serif text-amber-500">ROYAL STAY</div>
+        <div class="space-x-8 text-sm uppercase tracking-widest text-zinc-400">
+            <a href="/guest" class="hover:text-white transition">Room</a>
+            <a href="/guest/dining" class="hover:text-white transition">Dining</a>
+            <a href="/guest/folio" class="hover:text-white transition">My Bill</a>
+            <a href="/logout" class="text-red-800 hover:text-red-500">Exit</a>
+        </div>
+    </nav>
+    <div class="flex-1 bg-[url('https://www.transparenttextures.com/patterns/dark-matter.png')]">
+        {% block content %}{% endblock %}
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="fixed bottom-10 right-10 bg-amber-600 text-white px-6 py-4 rounded shadow-2xl animate-bounce">
+            {% for category, message in messages %}
+            {{ message }}
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+    </div>
+</body>
+
+</html>

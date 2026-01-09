@@ -1,0 +1,52 @@
+{% extends "guest/base.html" %}
+{% block content %}
+<div class="max-w-5xl mx-auto py-12 px-6">
+    <div class="flex justify-between items-end mb-12">
+        <div>
+            <h1 class="text-5xl font-serif text-amber-100">Welcome, Mr. Wayne</h1>
+            <p class="text-zinc-500 mt-2 uppercase tracking-widest">Royal Suite 101 • VIP Status</p>
+        </div>
+        <div class="text-right">
+            <div class="text-3xl font-light text-zinc-300">{{ room.get('ac_temp', 24) }}°C</div>
+            <div class="text-zinc-600 text-sm">Room Temp</div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Scenes -->
+        <div class="md:col-span-2 grid grid-cols-2 gap-4">
+            <button class="h-40 bg-zinc-900 border border-zinc-800 hover:border-amber-600 rounded-xl flex flex-col items-center justify-center gap-2 group transition">
+                <span class="text-3xl grayscale group-hover:grayscale-0 transition">🌅</span>
+                <span class="text-sm uppercase tracking-widest text-zinc-400 group-hover:text-amber-500">Morning Mode</span>
+            </button>
+            <button class="h-40 bg-zinc-900 border border-zinc-800 hover:border-amber-600 rounded-xl flex flex-col items-center justify-center gap-2 group transition">
+                <span class="text-3xl grayscale group-hover:grayscale-0 transition">🌙</span>
+                <span class="text-sm uppercase tracking-widest text-zinc-400 group-hover:text-amber-500">Relax Mode</span>
+            </button>
+        </div>
+
+        <!-- Status -->
+        <div class="bg-zinc-900/50 border border-zinc-800 p-6 rounded-xl">
+            <h3 class="text-zinc-500 uppercase text-xs mb-4 tracking-widest">Room Status</h3>
+            <div class="space-y-4">
+                <div class="flex justify-between">
+                    <span class="text-zinc-300">Lighting</span>
+                    <span class="text-amber-500 font-mono">{{ room.get('lights', 'OFF') }}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-zinc-300">Curtains</span>
+                    <span class="text-amber-500 font-mono">{{ room.get('curtains', 'CLOSED') }}</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-zinc-300">Privacy</span>
+                    <span class="text-red-500 font-mono">DND OFF</span>
+                </div>
+            </div>
+            
+            <a href="/guest/dining" class="block mt-8 w-full bg-amber-900/30 hover:bg-amber-800/50 border border-amber-900 text-amber-500 text-center py-3 rounded uppercase text-xs tracking-widest transition">
+                Order Room Service
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

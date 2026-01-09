@@ -1,0 +1,27 @@
+{% extends "guest/base.html" %}
+{% block content %}
+<div class="max-w-4xl mx-auto py-10">
+    <h2 class="text-3xl text-amber-500 font-serif mb-8 text-center">In-Room Fine Dining</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {% for item in menu %}
+        <div class="bg-black/50 border border-zinc-800 p-6 rounded-xl flex justify-between items-center hover:border-amber-700 transition">
+            <div>
+                <h3 class="text-xl text-zinc-200 font-serif">{{ item.name }}</h3>
+                <p class="text-amber-500 font-mono mt-1">{{ item.price }} AED</p>
+            </div>
+            <form action="/guest/order_food" method="POST">
+                <input type="hidden" name="item_id" value="{{ item.id }}">
+                <button class="bg-zinc-800 hover:bg-amber-800 text-white px-4 py-2 rounded uppercase text-sm tracking-widest transition">
+                    Order
+                </button>
+            </form>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="mt-12 text-center">
+        <a href="/guest" class="text-zinc-500 hover:text-white underline text-sm">Back to Room Controls</a>
+    </div>
+</div>
+{% endblock %}
