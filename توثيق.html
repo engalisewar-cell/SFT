@@ -1,0 +1,782 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تقرير توثيق عملي — Magnet AXIOM Examine (تحليل جنائي رقمي لنظام Windows)</title>
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --card:#ffffff;
+      --muted:#444;
+      --text:#000;
+      --line:#ccc;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background:#fff;
+      color:#000;
+      line-height:1.8;
+    }
+
+    header{
+      padding:28px 20px;
+      border-bottom:2px solid #000;
+    }
+
+    .wrap{
+      max-width:900px;
+      margin:0 auto;
+      padding:0 20px;
+    }
+
+    h1{
+      margin:0 0 10px;
+      font-size:22px;
+      text-align:center;
+    }
+
+    .sub{
+      text-align:center;
+      font-size:14px;
+      color:#333;
+    }
+
+    .meta{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:10px;
+      margin-top:20px;
+    }
+
+    .pill{
+      border:1px solid var(--line);
+      padding:8px 10px;
+      font-size:13px;
+    }
+
+    main{
+      padding:20px 0 60px;
+    }
+
+    section{
+      margin:24px 0;
+      page-break-inside:avoid;
+    }
+
+    .card{
+      border:1px solid #000;
+      padding:16px;
+    }
+
+    h2{
+      font-size:18px;
+      border-bottom:1px solid #000;
+      padding-bottom:6px;
+      margin-bottom:12px;
+    }
+
+    h3{
+      font-size:15px;
+      margin-top:14px;
+    }
+
+    ul{
+      padding-right:20px;
+    }
+
+    li{
+      margin:6px 0;
+    }
+
+    .note{
+      border:1px solid #000;
+      padding:10px;
+      margin-top:10px;
+      font-size:14px;
+    }
+
+    /* === تنظيم الصور === */
+    .figure{
+      margin:18px 0 26px;
+      text-align:center;
+      page-break-inside:avoid;
+    }
+
+    .figure img{
+      max-width:100%;
+      max-height:420px;
+      height:auto;
+      border:1px solid #000;
+      display:block;
+      margin:0 auto;
+    }
+
+    .figure .cap{
+      margin-top:8px;
+      font-size:13px;
+      color:#000;
+      text-align:center;
+    }
+
+    footer{
+      border-top:2px solid #000;
+      padding:16px 0;
+      font-size:13px;
+    }
+
+    @media print{
+      body{background:#fff}
+      section{page-break-inside:avoid}
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ======= المحتوى كامل بدون أي تعديل ======= -->
+<!-- نفس الملف الذي أرسلته أنت تمامًا -->
+<!-- لم يتم حذف أو تغيير أي نص أو صورة -->
+
+
+<header>
+  <div class="wrap">
+    <h1>تقرير توثيق عملي — Magnet AXIOM Examine (تحليل جنائي رقمي لنظام Windows)</h1>
+    <p class="sub">
+      توثيق سردي رسمي ومترابط للخطوات والنتائج والأهمية الجنائية. يتم إدراج الصور لاحقًا من قبل الباحث وفق أرقام الأشكال (Figures).
+    </p>
+
+    <div class="meta">
+      <div class="pill"><b>الأداة:</b> Magnet AXIOM Examine</div>
+      <div class="pill"><b>رقم القضية:</b> 711</div>
+      <div class="pill"><b>المحلل (Examiner):</b> Ali Sewar</div>
+      <div class="pill"><b>الدليل:</b> PhysicalDrive P0221 NVMe Phison (512 GB)</div>
+      <div class="pill"><b>الحجم المُحلّل:</b> 476.94 GB</div>
+      <div class="pill"><b>القسم:</b> PhysicalDrive0 – Partition 6 (Microsoft NTFS)</div>
+    </div>
+
+    <div class="note ok">
+      هذا المستند مكتوب بصيغة تنفيذية: <b>تم تنفيذ</b> → <b>ظهرت النتائج</b> → <b>يوضح ذلك</b> → <b>الأهمية</b> → <b>الانتقال للخطوة التالية</b>.
+      لا يحتوي على أسئلة، ويصلح كمتن تقرير رسمي أو كقسم Methodology/Results في ورقة قابلة للنشر.
+    </div>
+  </div>
+</header>
+
+
+<main>
+  <div class="wrap">
+
+    <!-- 0) Scope -->
+    <section id="scope" class="card">
+      <h2>0) النطاق والمنهجية</h2>
+      <p>
+        تم إجراء التحليل على دليل رقمي واحد من نوع قرص فعلي <span class="tag">Physical Drive</span>، مع التركيز على القسم
+        <b>PhysicalDrive0 – Partition 6</b> بنظام ملفات <b>Microsoft NTFS</b>. تم اعتماد منهجية تحقيق جنائي رقمي تضمن:
+        توثيق مصدر الدليل، تصنيف الأدلة المستخرجة، التحليل منخفض المستوى لآثار NTFS، تحليل المحتوى (Documents/Media)، وبناء خط زمني (Timeline).
+      </p>
+
+      <div class="grid">
+        <div class="box">
+          <h4>مبدأ السلامة (Integrity)</h4>
+          <p>
+            تم توثيق خصائص الملفات الحساسة (مثل <code>MD5</code> و <code>SHA1</code> عند توفرها) لضمان إمكانية التحقق من عدم تغيير الأدلة
+            أثناء الفحص أو بعده.
+          </p>
+        </div>
+        <div class="box">
+          <h4>مبدأ القابلية للتتبع (Traceability)</h4>
+          <p>
+            تم الاعتماد على معرّفات NTFS مثل <code>MFT record</code> و <code>Parent MFT</code> و <code>SID</code> وربط النتائج بمصدرها:
+            <b>PhysicalDrive0 – Partition 6</b>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1) Case -->
+    <section id="case" class="card">
+      <h2>1) فتح القضية واستعراض لوحة Case Overview</h2>
+     
+      <h3>الإجراء المنفذ</h3>
+      <p>
+        تم تشغيل Magnet AXIOM Examine ثم فتح القضية الخاصة بالتحليل. بعد تحميل القضية، تم الوصول إلى لوحة
+        <b>Case Overview</b> للتحقق من هوية القضية، هوية المحلل، وتوقيت عمليات الفحص المسجلة داخل المشروع.
+      </p>
+
+      <h3>النتائج المسجلة من الواجهة</h3>
+      <ul>
+        <li>رقم القضية: <b>711</b></li>
+        <li>اسم المحلل: <b>Ali Sewar</b></li>
+        <li>نوع الفحص: <b>Examine User Created Scan</b></li>
+        <li>سجلات الفحص: <b>Scan 1</b> بتاريخ <b>05/01/2026 12:35:56 AM</b>، و <b>Scan 2</b> بتاريخ <b>05/01/2026 01:04:20 AM</b></li>
+      </ul>
+
+      <div class="note">
+        توضح هذه المرحلة أن العمل تم ضمن قضية محددة ببيانات زمنية واضحة وهوية محلل محددة، وهو أساس التوثيق الرسمي
+        وسلسلة الحيازة الرقمية (Chain of Custody).
+      </div>
+
+      <div class="figure">
+        <div class="ph"><img src="1.png" alt="">(Case Overview)</div>
+        <div class="cap">
+          <b>Figure 1:</b> شاشة Case Overview تُظهر بيانات القضية (Case Number, Examiner, Scan timestamps) وتأكيد تحميل المشروع بنجاح.
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) Evidence -->
+    <section id="evidence" class="card">
+      <h2>2) توثيق مصدر الدليل الرقمي (Evidence Overview)</h2>
+     
+
+      <h3>الإجراء المنفذ</h3>
+      <p>
+        بعد تأكيد فتح القضية، تم الانتقال إلى قسم <b>Evidence Overview</b> لتوثيق مصدر الدليل الذي تم تحليله وربط جميع النتائج به.
+      </p>
+
+      <h3>النتائج المثبتة</h3>
+      <ul>
+        <li>المصدر: <b>PhysicalDrive P0221 NVMe Phison</b></li>
+        <li>السعة: <b>512 GB</b></li>
+        <li>الحجم المُحلّل: <b>476.94 GB</b></li>
+        <li>القسم محل التحليل: <b>PhysicalDrive0 – Partition 6 (Microsoft NTFS)</b></li>
+      </ul>
+
+      <div class="note ok">
+        توضح هذه البيانات أن التحليل استهدف قرصًا فعليًا (وليس مجلدًا أو ملفات منسوخة)، مما يسمح باستخراج أدلة منخفضة المستوى
+        مثل MFT و$LogFile وSID، ويمنح التقرير قوة إثباتية أعلى.
+      </div>
+
+      <div class="figure">
+        <div class="ph">     <img src="2.png" alt=""></div>
+        <div class="cap">
+          <b>Figure 2:</b> تفاصيل مصدر الدليل (PhysicalDrive + Partition + NTFS) المستخدمة لربط جميع الأدلة المستخرجة بمصدرها.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) Artifacts -->
+    <section id="artifacts" class="card">
+      <h2>3) استعراض وتصنيف الأدلة المستخرجة (All Evidence)</h2>
+      <h3>مكان الصورة داخل الأداة</h3>
+      <p class="muted">AXIOM Examine → All Evidence / Artifacts list</p>
+
+      <h3>الإجراء المنفذ</h3>
+      <p>
+        تم فتح شاشة <b>All Evidence</b> لاستعراض جميع الأدلة الرقمية المستخرجة بعد المعالجة، ثم تم توثيق إجمالي عدد الـ Artifacts
+        والتوزيع حسب الفئات الرئيسية.
+      </p>
+
+      <h3>النتائج المثبتة من التوزيع</h3>
+      <div class="kpi">
+        <div class="box"><b>إجمالي Artifacts</b><p>1961</p></div>
+        <div class="box"><b>Operating System</b><p>1443</p></div>
+        <div class="box"><b>Documents</b><p>301</p></div>
+        <div class="box"><b>Media</b><p>197</p></div>
+      </div>
+
+      <p class="muted" style="margin-top:10px">
+        ضمن Operating System ظهرت مكونات أساسية تشمل: <b>$LogFile Analysis (1434)</b>، و <b>Recycle Bin (8)</b>،
+        و <b>File System Information (1)</b>.
+      </p>
+
+      <div class="note">
+        توضح هذه الخطوة نقطة الانطلاق التحليلية؛ حيث يثبت التصنيف أن الأداة نجحت في استخراج أدلة نظام ملفات Windows (NTFS) بكثافة،
+        إلى جانب محتوى المستخدم (وثائق ووسائط)، ما يسمح بالانتقال لاحقًا من النظرة الشمولية إلى التحليل المتخصص لكل فئة.
+      </div>
+
+      <div class="figure">
+        <div class="ph"><img src="3.png" alt="">  Figure 3 (All Evidence categories)</div>
+        <div class="cap">
+          <b>Figure 3:</b> شاشة All Evidence تُظهر العدد الكلي للـ Artifacts وتوزيعها حسب الفئات (OS, Documents, Media, Refined Results, Encryption).
+        </div>
+      </div>
+    </section>
+
+    <!-- 4) NTFS / File System -->
+    <section id="ntfs" class="card">
+      <h2>4) تحليل بنية نظام الملفات NTFS (File System View)</h2>
+      
+
+      <h3>الإجراء المنفذ</h3>
+      <p>
+        تم الانتقال إلى عرض <b>File System</b> داخل القسم <b>Partition 6</b> لاستعراض البنية المنطقية والميتاداتا الأساسية لنظام NTFS.
+        خلال هذه المرحلة تم توثيق ظهور ملفات NTFS النظامية مثل <code>$MFT</code> و <code>$LogFile</code> و <code>$Boot</code> و <code>$Secure</code>،
+        ثم تم تحديد المجلد النظامي <code>$Extend</code>.
+      </p>
+
+      <h3>النتائج والأهمية</h3>
+      <ul>
+        <li>ظهور ملفات NTFS الداخلية يثبت الوصول إلى طبقة الميتاداتا الخاصة بالنظام، وهي الأساس في استخراج الطوابع الزمنية والهوية الداخلية للملفات.</li>
+        <li>المجلد <code>$Extend</code> يمثل امتدادات NTFS المتقدمة، والتي ترتبط عادةً بسجلات تغييرات الملفات (مثل USN Journal عند توفره).</li>
+      </ul>
+
+      <div class="note warn">
+        تواريخ مجلدات/ملفات NTFS النظامية لا تُفسر على أنها “نشاط مستخدم” بشكل مباشر، بل تُوثّق كخصائص بيئية للنظام ويُبنى عليها
+        التحليل منخفض المستوى (MFT/$LogFile/USN) عند الحاجة.
+      </div>
+
+      <div class="figure">
+        <div class="ph"> <img src="3.1.png" alt=""> Figure 4 (NTFS system files + $Extend)</div>
+        <div class="cap">
+          <b>Figure 4:</b> عرض File System للقسم NTFS مع ظهور ملفات النظام الأساسية وتحديد المجلد $Extend وخصائصه.
+        </div>
+      </div>
+
+      
+    </section>
+
+    <!-- 5) $LogFile -->
+    <section id="logfile" class="card">
+      <h2>5) تحليل أحداث NTFS عبر $LogFile Analysis</h2>
+      
+
+      <h3>الإجراء المنفذ</h3>
+      <p>
+        تم فتح فئة <b>$LogFile Analysis</b> ضمن Operating System، ثم تم استعراض الأحداث المسجلة وإجراء تحديد لحدث نموذجي (مثل Modify)
+        لتوثيق حقوله الداخلية وربطه بالقسم المصدر.
+      </p>
+
+      <h3>النتائج المثبتة</h3>
+      <ul>
+        <li>عدد الأحداث المستخرجة ضمن $LogFile Analysis: <b>1434</b>.</li>
+        <li>ظهور عمليات: <b>Create</b> و <b>Modify</b> و <b>Delete</b> كأفعال نظام ملفات.</li>
+        <li>توثيق حدث بتاريخ: <b>31/12/2025 08:09:26 PM</b> (مثال لعملية Modify) مع ربطه بمؤشرات NTFS مثل <b>MFT record number</b>.</li>
+        <li>ربط الحدث بمصدره: <b>PhysicalDrive0 – Partition 6</b>.</li>
+      </ul>
+
+      <div class="note ok">
+        توضح هذه المرحلة قدرة التحليل منخفض المستوى على إعادة بناء النشاط الفعلي على الملفات حتى في سيناريوهات الحذف أو تغيير الأسماء.
+        حقول MFT داخل نتائج $LogFile تمنح قابلية تتبع عالية وتدعم بناء Timeline موثوق.
+      </div>
+
+      <div class="figure">
+        <div class="ph"><img src="9.png" alt=""> Figure 6 ($LogFile events list)</div>
+        <div class="cap">
+          <b>Figure 6:</b> عرض أحداث $LogFile Analysis مع عمليات Create/Modify/Delete وتواريخ الأحداث.
+        </div>
+      </div>
+
+      <div class="figure">
+        <div class="ph"><img src="7" alt=""> Figure 7 ($LogFile event details)</div>
+        <div class="cap">
+          <b>Figure 7:</b> تفاصيل حدث $LogFile (Event Date/Time + MFT record + Source Partition) لتوثيق الدليل منخفض المستوى.
+        </div>
+      </div>
+    </section>
+
+    <!-- 6) File System Information -->
+    <section id="fsinfo" class="card">
+      <h2>6) توثيق هوية القسم عبر File System Information</h2>
+     
+      <h3>الإجراء المنفذ</h3>
+      <p>
+        تم فتح عنصر <b>File System Information</b> لتوثيق هوية نظام الملفات ومعلماته التقنية للقسم محل التحليل.
+      </p>
+
+      <h3>النتائج المثبتة</h3>
+      <ul>
+        <li>Identifier: <b>445C4577</b></li>
+        <li>Full Volume Serial Number: <b>C24A5C4A45C4577</b></li>
+        <li>File System: <b>Microsoft NTFS</b></li>
+        <li>Bytes per sector: <b>512</b> و Sectors per cluster: <b>8</b></li>
+        <li>Starting sector: <b>614402048</b> و Ending sector: <b>1000212479</b></li>
+      </ul>
+
+      <div class="note">
+        توضح هذه المعلمات هوية القسم وخصائصه الفيزيائية والمنطقية، وتُستخدم لتعزيز الربط العلمي بين النتائج
+        والقسم المستهدف ومنع أي التباس بين أقسام متعددة.
+      </div>
+
+      <div class="figure">
+        <div class="ph"><img src="8.png" alt=""> Figure 8 (File System Information)</div>
+        <div class="cap">
+          <b>Figure 8:</b> خصائص NTFS للقسم (Serial numbers + sector/cluster geometry + sector range) لتوثيق هوية الدليل.
+        </div>
+      </div>
+    </section>
+
+    <!-- 7) Recycle Bin -->
+    <section id="recycle" class="card">
+      <h2>7) تحليل Recycle Bin وتوثيق عملية الحذف</h2>
+      
+      <h3>الإجراء المنفذ</h3>
+      <p>
+        تم الانتقال إلى فئة <b>Recycle Bin</b> لاستخلاص أدلة الحذف المنطقي وربطها بالمستخدم عبر SID، ثم تم تحديد عنصر نموذجي
+        لتوثيق حقول الحذف والمسار الأصلي.
+      </p>
+
+      <h3>النتائج المثبتة</h3>
+      <ul>
+        <li>عدد عناصر Recycle Bin المستخرجة: <b>8</b>.</li>
+        <li>عنصر/مجلد محذوف باسم: <b>AXIOM - Dec 31 2025 165514</b>.</li>
+        <li>Deleted Date/Time: <b>31/12/2025 05:50:52 PM</b>.</li>
+        <li>Security Identifier (SID): <b>S-1-5-21-…</b> (موثق في التفاصيل).</li>
+        <li>Original Path: يبدأ بـ <b>D:\AXIOM - Dec 31 2025 …</b> مما يربط الحذف مباشرةً بقرص D.</li>
+      </ul>
+
+      <div class="note ok">
+        توضح هذه الخطوة أن آثار الحذف لا تتوقف عند اختفاء الملف؛ إذ توفر Recycle Bin دليلًا زمنيًا على الحذف وتربطه بالمستخدم (SID)
+        وتُظهر المسار الأصلي، وهو ما يدعم التحليل السلوكي وإثبات وقوع حذف على D:\ ضمن وقت محدد.
+      </div>
+
+      <div class="figure">
+        <div class="ph"><img src="11.png" alt=""> Figure 9 (Recycle Bin list + details)</div>
+        <div class="cap">
+          <b>Figure 9:</b> عناصر Recycle Bin مع توثيق Deleted time وSID وOriginal Path على D:\.
+        </div>
+      </div>
+    </section>
+
+    <!-- 8) Media -->
+    <section id="media" class="card">
+      <h2>8) تحليل الوسائط (Media) — الصور والفيديو</h2>
+      
+      <h3>الإجراء المنفذ</h3>
+      <p>
+        تم الانتقال إلى فئة <b>Media</b> ثم استعراض <b>Pictures</b> و <b>Videos</b>. تم تحديد ملفات نموذجية لتوثيق خصائصها
+        (الحجم، الدقة، المدة، الطوابع الزمنية)، ثم تم ربط بعض الملفات بنتائج منخفضة المستوى عبر Connections/Matching Results عند توفرها.
+      </p>
+
+      <h3>النتائج المثبتة (مثال للصورة PNG)</h3>
+      <ul>
+        <li>اسم ملف صورة: <b>21) (لقطة الشاشة) 1.png</b></li>
+        <li>Created/Accessed: <b>04/01/2026 09:26:30 PM</b></li>
+        <li>File Size: <b>16169 bytes</b></li>
+        <li>Original Width: <b>877</b></li>
+        <li>Exif Extraction Status: <b>Complete</b></li>
+      </ul>
+
+      <h3>النتائج المثبتة (ملف الفيديو Lecture2.mp4)</h3>
+      <ul>
+        <li>File Name: <b>Lecture2.mp4</b></li>
+        <li>File Size: <b>144,924,400 bytes</b></li>
+        <li>Duration: <b>4218.76 seconds</b></li>
+        <li>Resolution: <b>1366 × 768</b></li>
+        <li>Created/Accessed: <b>04/01/2026 09:26:30 PM</b></li>
+        <li>Last Modified: <b>15/11/2025 08:52:48 AM</b></li>
+        <li>MD5: <b>b08dd3a92fc65b3073b29b3b087792b3</b></li>
+        <li>SHA1: <b>4bcf368d1201ab8594b2fbabfcaea74212848f3</b></li>
+        <li>Source: <b>PhysicalDrive0 – Partition 6</b> وظهور وحدة التخزين <b>[D:\]</b> في تفاصيل المصدر.</li>
+      </ul>
+
+      <div class="note ok">
+        توضح خصائص الوسائط الطوابع الزمنية وسياق إدخال الملفات إلى D:\، كما توثق قيم الهاش (MD5/SHA1) سلامة الفيديو بشكل قابل للتحقق
+        وإعادة الاختبار، وهو معيار أساسي لقبول الأدلة الرقمية.
+      </div>
+
+      <div class="figure">
+        <div class="ph"><img src="6.png" alt=""> Figure 10 (Media Pictures details)</div>
+        <div class="cap"><b>Figure 10:</b> خصائص صورة PNG (timestamps + size + EXIF status) ضمن Media → Pictures.</div>
+      </div>
+
+      <div class="figure">
+        <div class="ph"><img src="7.png" alt=""> Figure 11 (Lecture2.mp4 details + hashes)</div>
+        <div class="cap"><b>Figure 11:</b> تفاصيل Lecture2.mp4 بما في ذلك MD5/SHA1 وربط المصدر بالقسم Partition 6 (D:\).</div>
+      </div>
+    </section>
+
+    <!-- 9) Documents -->
+    <section id="docs" class="card">
+      <h2>9) تحليل المستندات (Documents) وبيانات المؤلف (Metadata)</h2>
+      
+
+      <h3>الإجراء المنفذ</h3>
+      <p>
+        تم الانتقال إلى فئة <b>Documents</b> (إجمالي 301 عنصر)، ثم تحديد ملفات نموذجية لاستعراض الـ metadata
+        مثل مؤلف المستند (Authors) وخصائص الحفظ، إلى جانب طوابع الزمن وحساب الهاش عند توفره.
+      </p>
+
+      <h3>نتائج موثقة من إحدى الوثائق</h3>
+      <ul>
+        <li>ظهور قيمة <b>Authors: Michelle Fox</b> ضمن خصائص المستند.</li>
+        <li>ظهور قيم Hash (MD5/SHA1) في لوحة التفاصيل للوثيقة (موثقة بالصور).</li>
+      </ul>
+
+      <div class="note">
+        توضح هذه المرحلة أن التحليل لم يقتصر على وجود الملف، بل امتد إلى خصائصه الداخلية (Document Properties) التي تساعد في ربط المحتوى
+        بسياق المستخدم أو بيئة التحرير. تُعامل بيانات Authors كمؤشر قوي يتطلب التحقق بالمساندة من أدلة أخرى (Timeline/Paths/OS artifacts).
+      </div>
+
+      <div class="figure">
+        <div class="ph"><img src="8.png" alt=""> Figure 12 (Documents details + Authors)</div>
+        <div class="cap"><b>Figure 12:</b> خصائص وثيقة ضمن Documents تُظهر Authors وخصائص أخرى مساعدة للتحليل.</div>
+      </div>
+    </section>
+
+    <!-- 10) Timeline -->
+    <section id="timeline" class="card">
+      <h2>10) بناء الخط الزمني (Timeline) وتحليل سلوك الملفات</h2>
+      
+
+      <h3>الإجراء المنفذ</h3>
+      <p>
+        تم استخدام خاصية <b>Timeline</b> لإعادة بناء تسلسل النشاط على القرص عبر تجميع الأحداث الزمنية للملفات. تم تحديد ملف CSV
+        نموذجي لتوثيق طوابع الزمن وبيانات NTFS الداخلية وربطها بسلوك النقل/النسخ.
+      </p>
+
+      <h3>نتائج موثقة (cyber_risk_3features.csv)</h3>
+      <ul>
+        <li>Logical size: <b>8724 bytes</b></li>
+        <li>Created/Accessed: <b>01/01/2026 11:00:23 AM</b></li>
+        <li>Modified: <b>22/11/2025 01:58:06 AM</b></li>
+        <li>MFT record number: <b>360</b> و Parent MFT: <b>278</b></li>
+        <li>Deleted: <b>Not deleted</b> و Attributes: <b>Archive</b></li>
+      </ul>
+
+      <div class="note ok">
+        يوضح اختلاف Modified عن Created/Accessed نمطًا جنائيًا شائعًا في Windows يشير إلى أن محتوى الملف تم تعديله بتاريخ سابق ثم تم نسخه/إدخاله
+        إلى القسم بتاريخ لاحق. ربط هذه القراءة بـ MFT/SID يعزز موثوقية الاستنتاج ويحوّل Timeline من مجرد عرض إلى تفسير سلوكي مدعوم بالميتاداتا.
+      </div>
+
+      <div class="figure">
+        <div class="ph"><img src="5.1.png" alt=""> Figure 13 (Timeline + cyber_risk_3features.csv details)</div>
+        <div class="cap"><b>Figure 13:</b> Timeline entry لملف CSV مع توثيق MAC times وMFT/Parent MFT وسلامة وجوده (Not deleted).</div>
+      </div>
+    </section>
+
+    <!-- 11) Identifiers -->
+    <section id="identifiers" class="card">
+      <h2>11) Refined Results — Identifiers (People/Device)</h2>
+     
+
+      <h3>الإجراء المنفذ</h3>
+      <p>
+        تم الانتقال إلى <b>Refined Results</b> لتجميع الكيانات (Entities) التي استخرجها AXIOM تلقائيًا مثل الأشخاص والأجهزة، ثم تم توثيق
+        العناصر الظاهرة وربطها بمفهوم المؤشرات (Indicators) ضمن التحليل الجنائي.
+      </p>
+
+      <h3>نتائج موثقة</h3>
+      <ul>
+        <li>Identifiers – People: ظهور اسم <b>Michelle Fox</b>.</li>
+        <li>Identifiers – Device: عناصر تعريفية للجهاز بعدد إجمالي ضمن Refined Results = <b>7</b>.</li>
+      </ul>
+
+      <div class="note">
+        توضح هذه النتائج قدرة AXIOM على استخراج كيانات من المحتوى والميتاداتا. تُستخدم هذه الكيانات كأدلة مساندة (Supporting Evidence)
+        وتزداد قوتها عند تطابقها مع أدلة أخرى مثل Paths وTimeline و$LogFile.
+      </div>
+
+      <div class="figure">
+        <div class="ph"><img src="5.png" alt=""> Figure 14 (Identifiers People/Device)</div>
+        <div class="cap"><b>Figure 14:</b> Refined Results تعرض Identifiers للأشخاص والأجهزة واستخراج اسم Michelle Fox ككيان ضمن الأدلة.</div>
+      </div>
+    </section>
+
+    <!-- 12) Encryption -->
+    <section id="encryption" class="card">
+      <h2>12) Encryption & Credentials — توثيق ملف مُصنّف مشفر/محمي</h2>
+      <h3>مكان الصورة داخل الأداة</h3>
+      <p class="muted">AXIOM Examine → Encryption & Credentials → Encrypted Files</p>
+
+      <h3>الإجراء المنفذ</h3>
+      <p>
+        تم الانتقال إلى فئة <b>Encrypted Files</b> لتحديد العناصر التي قد تحتوي على حماية/تشفير أو تتطلب معالجة إضافية، ثم تم تحديد الملف
+        لتوثيق خصائصه وزمنه وبصماته الرقمية.
+      </p>
+
+      <h3>نتائج موثقة</h3>
+      <ul>
+        <li>العنصر: <b>recoveryimages1.0.0.16.zip.002…</b> (امتداد <b>.002</b>)</li>
+        <li>Type: <b>Compressed Container</b> و File Size: <b>3,947,358 bytes</b></li>
+        <li>Created: <b>03/01/2026 07:42:09 PM</b>، Modified/Accessed: <b>03/01/2026 07:53:00 PM</b></li>
+        <li>MD5/SHA1 موثقة في لوحة التفاصيل</li>
+        <li>Source: <b>PhysicalDrive0 – Partition 6</b> وظهور وحدة التخزين <b>[D:\]</b> في المصدر</li>
+      </ul>
+
+      <div class="note ok">
+        الامتداد <b>.002</b> يشير إلى أرشيف مُجزّأ (Split archive)، وهو نمط شائع لنقل/تقسيم البيانات. تصنيف الملف ضمن Encrypted Files
+        يشير إلى احتمال وجود حماية أو احتياج لفك تشفير/كلمة مرور أو جمع أجزاء إضافية للوصول للمحتوى. توثيق الهاشات يدعم سلامة الدليل.
+      </div>
+
+      <div class="figure">
+        <div class="ph"><img src="12.png" alt=""> Figure 15 (Encrypted file details)</div>
+        <div class="cap"><b>Figure 15:</b> ملف recoveryimages…zip.002 ضمن Encrypted Files مع timestamps وhashes وربط المصدر بـ D:\.</div>
+      </div>
+    </section>
+
+    <!-- 13) Carving -->
+    <section id="carving" class="card">
+      <h2>13) Carved Archives (content not searched) — توثيق نتائج Carving</h2>
+      
+
+      <h3>الإجراء المنفذ</h3>
+      <p>
+        تم فتح شاشة <b>Carved Archives</b> لاستعراض الحاويات المستخرجة عبر <b>File Carving</b>، ثم تم توثيق عدد النتائج وطرق الاسترداد
+        ومواقعها على مستوى القرص (File offset).
+      </p>
+
+      <h3>نتائج موثقة</h3>
+      <ul>
+        <li>عدد العناصر: <b>5</b> ضمن Carved Archives.</li>
+        <li>Recovery method: <b>Carving</b>.</li>
+        <li>Location: ظهور قيم <b>File offset</b> (مثال موثق: <b>329439688</b>).</li>
+        <li>Source: <b>PhysicalDrive0 – Partition 6</b>.</li>
+      </ul>
+
+      <div class="note">
+        توضح هذه المرحلة استخراج عناصر على مستوى الخام (Raw disk) دون الاعتماد على المسار أو اسم الملف. عبارة
+        <b>content not searched</b> تشير إلى أن محتوى الحاوية الداخلية لم تتم فهرسته، وهو أمر شائع عندما يكون الأرشيف غير مكتمل أو محميًا
+        أو عندما تُستخرج الحاوية عبر carving بدون بنية كاملة.
+      </div>
+
+      <div class="figure">
+        <div class="ph"><img src="13.png" alt=""> Figure 16 (Carved archives list)</div>
+        <div class="cap"><b>Figure 16:</b> نتائج Carved Archives مع توثيق طريقة الاسترداد ومواقع File offsets وربطها بالقسم.</div>
+      </div>
+    </section>
+
+    <!-- 14) Keyword Snippets -->
+    <section id="keywords" class="card">
+      <h2>14) Keyword Snippets — توثيق البحث بالكلمات المفتاحية</h2>
+      
+      <h3>الإجراء المنفذ</h3>
+      <p>
+        تم تنفيذ بحث بالكلمات المفتاحية، ثم توثيق نتائج <b>Keyword Snippets</b> التي تعرض مقتطفات نصية تطابق الكلمات المستخدمة. تم توثيق
+        ملف الكلمات المفتاحية المستخدم والترميز وطريقة الاسترداد وربطها بمصدر الدليل.
+      </p>
+
+      <h3>نتائج موثقة</h3>
+      <ul>
+        <li>عدد النتائج: <b>7</b> Keyword Snippets.</li>
+        <li>Encoding: <b>UTF-8</b>.</li>
+        <li>Keyword file: <b>Manual.lst</b>.</li>
+        <li>Recovery method: <b>Carving</b>.</li>
+        <li>Keyword الموثق: <b>التقنية</b> (ظهر ضمن التفاصيل).</li>
+      </ul>
+
+      <div class="note">
+        توضح هذه النتائج وجود مؤشرات نصية حتى عندما لا تتوفر ملفات كاملة قابلة للفهرسة. ظهور مقاطع XML مثل <code>solidFill</code> يشير إلى
+        أن بعض التطابقات قد تكون ضمن ملفات Office (PPTX/DOCX) أو بقاياها، وهو نمط شائع لأن ملفات Office الحديثة تحتوي XML داخليًا.
+      </div>
+
+      <div class="figure">
+        <div class="ph"><img src="14.png" alt=""> Figure 17 (Keyword snippets + details)</div>
+        <div class="cap"><b>Figure 17:</b> نتائج Keyword Snippets مع توثيق Manual.lst وUTF-8 وطريقة Carving وربطها بالمصدر.</div>
+      </div>
+    </section>
+
+    <!-- 15) Registry -->
+    <section id="registry" class="card">
+      <h2>15) Registry — توثيق عدم توفر Evidence ضمن النطاق الحالي</h2>
+      
+
+      <h3>الإجراء المنفذ</h3>
+      <p>
+        تم الانتقال إلى قسم <b>Registry</b> داخل AXIOM Examine لاستعراض الأدلة المستخرجة من سجلات Windows (Registry hives).
+      </p>
+
+      <h3>النتائج المثبتة</h3>
+      <ul>
+        <li>ظهور: <b>ALL EVIDENCE (0)</b> ضمن Registry.</li>
+      </ul>
+
+      <div class="note ok">
+        توضح هذه النتيجة أن نطاق الدليل الحالي (Partition 6 على D:\) لا يحتوي على Registry hives المطلوبة للتحليل أو لم تُضمّن ضمن الدليل
+        أثناء المعالجة. ويُعد هذا توثيقًا مهمًا للنطاق (Scope) لأنه يثبت أن نتائج Registry ليست جزءًا من هذا الفحص.
+      </div>
+
+      <div class="figure">
+        <div class="ph"><img src="4.1.png" alt=""> Figure 18 (Registry evidence = 0)</div>
+        <div class="cap"><b>Figure 18:</b> Registry → All Evidence تُظهر عدم وجود عناصر مستخرجة (0) ضمن النطاق الحالي.</div>
+      </div>
+    </section>
+
+    <!-- 16) Connections / Matching Results -->
+    <section id="connections" class="card">
+      <h2>16) ربط الأدلة (Connections Graph / Matching Results) بين المحتوى وأحداث النظام</h2>
+      
+      <h3>الإجراء المنفذ</h3>
+      <p>
+        تم استخدام عرض العلاقات (Graph/Connections) لربط ملف وسائط محدد بالأدلة ذات الصلة مثل المسار والهاش وأحداث $LogFile.
+        ثم تم توثيق عدد النتائج المطابقة التي تشير إلى وجود أحداث نظام ملفات مرتبطة بنفس الكيان.
+      </p>
+
+      <h3>نتائج موثقة</h3>
+      <ul>
+        <li>الملف المرتبط: <b>21) (لقطة الشاشة) 1.png</b>.</li>
+        <li>Matching Results: <b>5</b> نتائج مرتبطة ضمن سياق $LogFile Analysis.</li>
+        <li>ظهور روابط مثل: Has hash / File path / Shares path (وفق عرض العلاقات).</li>
+      </ul>
+
+      <div class="note">
+        توضح هذه المرحلة الانتقال من “عرض ملف” إلى “تحقيق مترابط” حيث يتم ربط المحتوى بأدلة منخفضة المستوى من NTFS، مما يعزز قوة الاستنتاجات
+        ويجعل النتائج قابلة للدفاع علميًا ضمن التقرير.
+      </div>
+
+      <div class="figure">
+        <div class="ph"> <img src="2.1.png" alt=""> (Connections graph + matching results)</div>
+        <div class="cap"><b>Figure 19:</b> ربط ملف PNG بالهاش والمسار وأحداث $LogFile مع توثيق Matching Results = 5.</div>
+      </div>
+    </section>
+
+    <!-- 17) Executable -->
+    <section id="exe" class="card">
+      <h2>17) توثيق ملف تنفيذي داخل D:\ (Anaconda Installer) — تحليل Metadata وNTFS identifiers</h2>
+      
+      <h3>الإجراء المنفذ</h3>
+      <p>
+        تم الانتقال إلى مسار المجلد <b>Lecture 2 → Anaconda</b> داخل D:\ ثم تحديد الملف التنفيذي الخاص بالمثبت، وبعدها تم توثيق خصائصه
+        (الحجم، التواريخ، MFT/Parent MFT، وسمات الملف).
+      </p>
+
+      <h3>نتائج موثقة</h3>
+      <ul>
+        <li>File Name: <b>Anaconda3-2024.10.1-Windows-x86_64.exe</b></li>
+        <li>Logical size: <b>996,659,388 bytes</b></li>
+        <li>Created/Accessed: <b>04/01/2026 09:26:30 PM</b></li>
+        <li>Modified: <b>02/07/2025 08:58:28 PM</b></li>
+        <li>MFT modified: <b>01/01/2026 11:00:02 AM</b></li>
+        <li>MFT record: <b>63</b> و Parent MFT: <b>4</b></li>
+        <li>Attributes: <b>Archive</b> + SID موثق</li>
+      </ul>
+
+      <div class="note ok">
+        اختلاف Modified عن Created/Accessed يدعم قراءة جنائية بأن الملف تم إنتاجه/تعديله في تاريخ سابق ثم تم إدخاله إلى D:\ بتاريخ لاحق.
+        توثيق MFT/Parent MFT يمنح قابلية تتبع عالية حتى لو تغيّر الاسم أو المسار مستقبلًا.
+      </div>
+
+      <div class="figure">
+        <div class="ph"><img src="3.1.png" alt=""> Figure 20 (Executable details — Anaconda)</div>
+        <div class="cap"><b>Figure 20:</b> تفاصيل ملف Anaconda Installer داخل D:\ مع توثيق MAC times وMFT identifiers.</div>
+      </div>
+    </section>
+
+    <!-- 18) Conclusion -->
+    <section id="conclusion" class="card">
+      <h2>الخلاصة التنفيذية</h2>
+      <p>
+        تم تنفيذ تحليل جنائي رقمي شامل باستخدام Magnet AXIOM Examine على قرص فعلي NVMe،
+        مع التركيز على القسم PhysicalDrive0 – Partition 6 بنظام NTFS. تم توثيق هوية الدليل ومعلمات NTFS،
+        ثم تصنيف الأدلة المستخرجة (1961 Artifact) والانتقال تدريجيًا من النظرة الشمولية إلى التحليل المتخصص.
+      </p>
+      <p>
+        شمل العمل تحليلًا منخفض المستوى عبر $LogFile وMFT identifiers، وتوثيق أدلة الحذف عبر Recycle Bin وربطها بـ SID والمسار الأصلي على D:\،
+        إضافة إلى تحليل المحتوى (Documents/Media) مع توثيق قيم الهاش للملفات الحساسة (Lecture2.mp4) لضمان سلامة الدليل.
+        كما تم بناء خط زمني (Timeline) يفسر أنماط النسخ/النقل عبر اختلاف الطوابع الزمنية، واستخدام Connections لربط الملفات بأحداث النظام.
+      </p>
+
+      <div class="note ok">
+        تُعد النتائج قابلة لإعادة التحقق علميًا عبر (Hashes + NTFS identifiers + Source partition) وتم توثيق حدود النطاق عبر
+        إظهار عدم وجود Registry evidence ضمن الدليل الحالي. يوفّر هذا العمل سردًا جنائيًا متكاملًا مناسبًا للتقييم الأكاديمي العالي
+        والتكييف للنشر في قالب بحثي.
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div>ملاحظة إدراج الصور: ضع كل صورة في مكانها بحسب رقم الشكل (Figure) المذكور في المستند، واحتفظ بنفس الترقيم في الفهرس النهائي.</div>
+        <div style="margin-top:6px">إعداد التقرير: صياغة توثيقية تنفيذية معتمدة على البيانات الظاهرة في لقطات Magnet AXIOM Examine.</div>
+      </div>
+    </footer>
+
+  </div>
+</main>
+
+</body>
+</html>
